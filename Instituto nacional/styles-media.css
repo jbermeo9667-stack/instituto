@@ -1,0 +1,219 @@
+@media (max-width: 1023px) and (min-width: 768px) {
+    :root {
+        --container-padding: 2rem;
+    }
+    
+    .container {
+        padding: 0 var(--container-padding);
+    }
+    
+    /* HEADER - Tablet: Logo centrado, herramientas simplificadas */
+    .header-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem 0;
+    }
+    
+    .logo-section {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .logo-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .logo-text {
+        text-align: center;
+    }
+    
+    .tools-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .accessibility-tools {
+        order: 2;
+        justify-content: center;
+    }
+    
+    .search-desktop {
+        order: 1;
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .search-form input {
+        width: 100%;
+    }
+    
+    /* NAVEGACIÓN - Tablet: Menú compacto con iconos */
+    .main-nav {
+        margin-top: 1rem;
+    }
+    
+    .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .nav-item {
+        text-align: center;
+    }
+    
+    .nav-link {
+        flex-direction: column;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .nav-link i:first-child {
+        margin-bottom: 0.25rem;
+        font-size: 1.25rem;
+    }
+    
+    .nav-link span {
+        font-size: 0.75rem;
+    }
+    
+    .dropdown-icon {
+        display: none;
+    }
+    
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+        margin-top: 0.5rem;
+    }
+    
+    /* HERO - Tablet: Layout vertical */
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .hero-content {
+        text-align: center;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .stats-preview {
+        justify-content: center;
+        gap: 2rem;
+    }
+    
+    /* INDICADORES - Tablet: Grid 2x2 */
+    .indicators-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .indicator-card {
+        padding: 1.5rem;
+    }
+    
+    .indicator-value {
+        font-size: 2rem;
+    }
+    
+    /* PUBLICACIONES - Tablet: Grid 2 columnas */
+    .publications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .publication-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    /* TABLA - Tablet: Scroll horizontal mejorado */
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .data-table {
+        min-width: 700px;
+    }
+    
+    /* FOOTER - Tablet: Grid 2x2 */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .footer-col:nth-child(3),
+    .footer-col:nth-child(4) {
+        margin-top: 1rem;
+    }
+    
+    .footer-bottom-grid {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    /* UTILIDADES ESPECÍFICAS TABLET */
+    .hide-tablet {
+        display: none !important;
+    }
+    
+    .show-tablet {
+        display: block !important;
+    }
+    
+    /* Mejoras táctiles para tablet */
+    button, 
+    .btn,
+    .nav-link,
+    .acc-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Ajustes tipográficos para tablet */
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    /* Formularios tablet */
+    input, 
+    select, 
+    textarea {
+        font-size: 16px; /* Previene zoom en iOS */
+    }
+    
+    /* Dropdowns optimizados para touch */
+    .dropdown-menu a {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    /* Estadísticas preview tablet */
+    .stats-preview {
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        flex: 1 1 calc(50% - 1rem);
+        min-width: 120px;
+    }
+}

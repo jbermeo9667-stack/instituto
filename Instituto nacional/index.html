@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INEC - Instituto Nacional de Estadística y Censos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        :root {
+            --inec-blue: #0052A5;
+            --inec-dark-blue: #003366;
+            --inec-light-blue: #E6F0FF;
+            --inec-yellow: #FFD200;
+            --inec-red: #D32F2F;
+            --inec-green: #4CAF50;
+            --text-dark: #212121;
+            --text-medium: #616161;
+            --text-light: #9E9E9E;
+            --background-light: #F5F7FA;
+            --white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ===== ESTILOS BASE ===== */
+        h1, h2, h3, h4 {
+            color: var(--inec-dark-blue);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--inec-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--inec-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--inec-blue);
+            border: 2px solid var(--inec-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--inec-light-blue);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--inec-yellow);
+            display: inline-block;
+        }
+
+        /* ===== BARRA DE ACCESIBILIDAD ===== */
+        .accessibility-bar {
+            background-color: var(--inec-dark-blue);
+            color: var(--white);
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .accessibility-bar .container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .acc-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .acc-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--inec-yellow);
+            color: var(--text-dark);
+            padding: 0.5rem;
+            text-decoration: none;
+            z-index: 1001;
+            border-radius: var(--radius-sm);
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ===== HEADER PRINCIPAL ===== */
+        .gov-banner {
+            background-color: var(--inec-dark-blue);
+            color: var(--white);
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .main-header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            text-decoration: none;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Logo SVG - Versión optimizada */
+        .logo-svg {
+            height: 60px;
+            width: 200px;
+        }
+
+        .logo-svg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.75rem;
+            color: var(--inec-blue);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .logo-text .full-name {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        /* Herramientas Desktop */
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-desktop {
+            display: flex;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-form input {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-right: none;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+            font-size: 0.9rem;
+            width: 200px;
+        }
+
+        .search-form button {
+            background: var(--inec-blue);
+            color: var(--white);
+            border: 1px solid var(--inec-blue);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        /* Menú Hamburguesa */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            width: 44px;
+            height: 44px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--inec-blue);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ===== NAVEGACIÓN PRINCIPAL ===== */
+        .main-nav {
+            background: var(--inec-light-blue);
+            border-radius: var(--radius-md);
+            padding: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--inec-blue);
+            color: var(--white);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--inec-light-blue) 0%, var(--white) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stats-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--inec-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-medium);
+        }
+
+        /* ===== INDICADORES SECTION ===== */
+        .indicators-section {
+            padding: 4rem 0;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .indicator-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .indicator-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .indicator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .indicator-header h3 {
+            font-size: 1.125rem;
+            color: var(--text-dark);
+        }
+
+        .update-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            background: var(--background-light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+        }
+
+        .indicator-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--inec-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .indicator-change {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .indicator-change.positive {
+            color: var(--inec-green);
+        }
+
+        .indicator-change.negative {
+            color: var(--inec-red);
+        }
+
+        .indicator-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--inec-blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .indicator-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== PUBLICACIONES SECTION ===== */
+        .publications-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .view-all {
+            color: var(--inec-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .publication-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .publication-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pub-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pub-category.censo {
+            background: var(--inec-light-blue);
+            color: var(--inec-blue);
+        }
+
+        .pub-category.encuesta {
+            background: #E8F5E9;
+            color: var(--inec-green);
+        }
+
+        .pub-category.boletin {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .pub-title {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .pub-date {
+            color: var(--text-medium);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pub-excerpt {
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .pub-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .pub-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--inec-blue);
+            border: 1px solid var(--inec-blue);
+            padding: 0.5rem 1rem;
+        }
+
+        /* ===== TABLA RESPONSIVE ===== */
+        .data-section {
+            padding: 4rem 0;
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .data-table th {
+            background: var(--inec-light-blue);
+            color: var(--inec-blue);
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table tr:hover {
+            background-color: var(--background-light);
+        }
+
+        .btn-table {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text-medium);
+            transition: var(--transition);
+        }
+
+        .btn-table:hover {
+            background: var(--inec-light-blue);
+            color: var(--inec-blue);
+        }
+
+        .table-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background-color: var(--inec-dark-blue);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 0.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--inec-yellow);
+            color: var(--inec-dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom a {
+            color: var(--inec-yellow);
+            text-decoration: none;
+        }
+
+        /* ===== MEDIA QUERIES - TABLET (768px - 1023px) ===== */
+        @media (max-width: 1023px) and (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+            
+            /* Header Tablet */
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .logo-container {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .header-tools {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .search-form input {
+                width: 300px;
+            }
+            
+            /* Navegación Tablet */
+            .main-nav {
+                width: 100%;
+                overflow-x: auto;
+            }
+            
+            .nav-menu {
+                padding: 0.5rem;
+            }
+            
+            /* Hero Section Tablet */
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .hero-actions {
+                justify-content: center;
+            }
+            
+            /* Indicadores Tablet - Grid 2x2 */
+            .indicators-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Publicaciones Tablet - Grid 2 columnas */
+            .publications-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .publication-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            /* Footer Tablet - Grid 2x2 */
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Tabla Tablet - Scroll horizontal */
+            .table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .data-table {
+                min-width: 700px;
+            }
+            
+            /* Menu Hamburguesa para Tablet */
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 300px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
+                transition: right 0.3s ease;
+                z-index: 1001;
+                border-radius: 0;
+            }
+            
+            .main-nav.active {
+                right: 0;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+            
+            .nav-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+            }
+            
+            .nav-overlay.active {
+                display: block;
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+        }
+
+        /* ===== MEDIA QUERIES - MÓVIL (< 768px) ===== */
+        @media (max-width: 767px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            /* Accesibilidad Móvil */
+            .accessibility-bar .container {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            /* Header Móvil */
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .logo-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-svg {
+                height: 50px;
+                width: 180px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-text .full-name {
+                font-size: 0.8rem;
+            }
+            
+            .header-tools {
+                display: none; /* Ocultado en móvil */
+            }
+            
+            /* Menu Hamburguesa Móvil */
+            .mobile-menu-toggle {
+                display: flex;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
+                transition: right 0.3s ease;
+                z-index: 1001;
+                border-radius: 0;
+                overflow-y: auto;
+            }
+            
+            .main-nav.active {
+                right: 0;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+            
+            .nav-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+            }
+            
+            .nav-overlay.active {
+                display: block;
+            }
+            
+            /* Hero Section Móvil */
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .stats-preview {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .hero-actions .btn {
+                width: 100%;
+            }
+            
+            /* Indicadores Móvil - 1 columna */
+            .indicators-section {
+                padding: 2rem 0;
+            }
+            
+            .indicators-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .indicator-card {
+                padding: 1.25rem;
+            }
+            
+            .indicator-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .indicator-value {
+                font-size: 2rem;
+            }
+            
+            /* Publicaciones Móvil - 1 columna */
+            .publications-section {
+                padding: 2rem 0;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .publications-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .pub-actions {
+                flex-direction: column;
+            }
+            
+            .pub-actions .btn {
+                width: 100%;
+            }
+            
+            /* Tabla Móvil - Convertida a cards */
+            .data-section {
+                padding: 2rem 0;
+            }
+            
+            .table-wrapper {
+                display: none;
+            }
+            
+            .mobile-table-cards {
+                display: block;
+            }
+            
+            .data-card {
+                background: white;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+                margin-bottom: 1rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .data-card-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid var(--background-light);
+            }
+            
+            .data-card-row:last-child {
+                border-bottom: none;
+            }
+            
+            .data-card-label {
+                font-weight: 600;
+                color: var(--text-medium);
+            }
+            
+            .data-card-value {
+                color: var(--text-dark);
+                text-align: right;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .table-actions .btn {
+                width: 100%;
+            }
+            
+            /* Footer Móvil - 1 columna */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .footer-links a {
+                justify-content: center;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            /* Barra inferior móvil */
+            .mobile-bottom-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                border-top: 2px solid var(--border-color);
+                display: flex;
+                justify-content: space-around;
+                padding: 0.5rem;
+                z-index: 1000;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .mobile-bottom-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                background: none;
+                border: none;
+                color: var(--text-medium);
+                font-size: 0.75rem;
+                padding: 0.5rem;
+                min-width: 60px;
+            }
+            
+            .mobile-bottom-btn i {
+                font-size: 1.25rem;
+                margin-bottom: 0.25rem;
+            }
+            
+            .mobile-bottom-btn.active {
+                color: var(--inec-blue);
+            }
+            
+            .main-footer {
+                margin-bottom: 60px; /* Espacio para barra inferior */
+            }
+        }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes logoFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .logo-svg {
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        /* ===== UTILIDADES ===== */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+
+        .hide-mobile { display: block; }
+        .show-mobile { display: none !important; }
+
+        @media (max-width: 767px) {
+            .hide-mobile { display: none !important; }
+            .show-mobile { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Accesibilidad -->
+    <div class="accessibility-bar">
+        <div class="container">
+            <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+            <button class="acc-btn" id="fontIncrease" aria-label="Aumentar tamaño de texto">
+                <i class="fas fa-text-height"></i> A+
+            </button>
+            <button class="acc-btn" id="fontDecrease" aria-label="Disminuir tamaño de texto">
+                <i class="fas fa-text-height"></i> A-
+            </button>
+            <button class="acc-btn" id="highContrast" aria-label="Alternar alto contraste">
+                <i class="fas fa-adjust"></i> Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- Banner Gobierno -->
+    <div class="gov-banner">
+        <div class="container">
+            Gobierno Nacional de la República del Ecuador
+        </div>
+    </div>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo con texto -->
+                <a href="#inicio" class="logo-container">
+                    <div class="logo-wrapper">
+                        <!-- Logo oficial del INEC como SVG -->
+                        <div class="logo-svg">
+                            <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Fondo azul -->
+                                <rect x="0" y="0" width="400" height="150" fill="#0052A5" rx="10"/>
+                                
+                                <!-- Texto INEC en blanco -->
+                                <text x="200" y="60" text-anchor="middle" fill="white" 
+                                      font-family="Arial, sans-serif" font-size="48" font-weight="bold">
+                                    INEC
+                                </text>
+                                
+                                <!-- Línea decorativa amarilla -->
+                                <line x1="100" y1="80" x2="300" y2="80" stroke="#FFD200" stroke-width="4"/>
+                                
+                                <!-- Texto completo -->
+                                <text x="200" y="110" text-anchor="middle" fill="white" 
+                                      font-family="Arial, sans-serif" font-size="20">
+                                    Instituto Nacional de
+                                </text>
+                                <text x="200" y="135" text-anchor="middle" fill="white" 
+                                      font-family="Arial, sans-serif" font-size="20">
+                                    Estadística y Censos
+                                </text>
+                            </svg>
+                        </div>
+                        
+                        <!-- Texto alternativo para móvil -->
+                        <div class="logo-text">
+                            <h1>INEC</h1>
+                            <div class="full-name">Instituto Nacional de Estadística y Censos</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Herramientas Desktop -->
+                <div class="header-tools">
+                    <div class="search-desktop">
+                        <form class="search-form" role="search">
+                            <input type="search" placeholder="Buscar estadísticas..." aria-label="Buscar">
+                            <button type="submit" aria-label="Ejecutar búsqueda">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Menú Hamburguesa (Móvil/Tablet) -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Navegación Principal -->
+            <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#inicio" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#estadisticas" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Estadísticas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#datos" class="nav-link">
+                            <i class="fas fa-database"></i>
+                            <span>Microdatos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#publicaciones" class="nav-link">
+                            <i class="fas fa-book"></i>
+                            <span>Publicaciones</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contacto" class="nav-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contacto</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Overlay para menú móvil -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Contenido Principal -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="inicio">
+            <div class="container">
+                <div class="hero-grid fade-in">
+                    <div class="hero-content">
+                        <h2 class="hero-title">Datos Confiables para un Ecuador Informado</h2>
+                        <p class="hero-description">
+                            Acceda a información estadística oficial, censos nacionales, 
+                            indicadores económicos y sociales actualizados.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#datos" class="btn btn-primary">
+                                <i class="fas fa-database"></i> Explorar Datos
+                            </a>
+                            <a href="#publicaciones" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Descargar Informes
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <div class="stats-preview">
+                            <div class="stat-item">
+                                <div class="stat-value">18.2M</div>
+                                <div class="stat-label">Población 2022</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">27.0%</div>
+                                <div class="stat-label">Tasa de Pobreza</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3.8%</div>
+                                <div class="stat-label">Desempleo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indicadores en Tiempo Real -->
+        <section class="indicators-section" id="estadisticas">
+            <div class="container">
+                <h2 class="section-title">Indicadores en Tiempo Real</h2>
+                
+                <div class="indicators-grid">
+                    <!-- Indicador 1: Inflación -->
+                    <div class="indicator-card fade-in">
+                        <div class="indicator-header">
+                            <h3><i class="fas fa-chart-line"></i> Inflación Mensual</h3>
+                            <span class="update-time">Actualizado: Feb 2024</span>
+                        </div>
+                        <div class="indicator-value">1.24%</div>
+                        <div class="indicator-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>0.15% vs mes anterior</span>
+                        </div>
+                        <a href="#" class="indicator-link">
+                            <i class="fas fa-external-link-alt"></i> Ver serie completa
+                        </a>
+                    </div>
+
+                    <!-- Indicador 2: Desempleo -->
+                    <div class="indicator-card fade-in">
+                        <div class="indicator-header">
+                            <h3><i class="fas fa-briefcase"></i> Tasa de Desempleo</h3>
+                            <span class="update-time">Dic 2023</span>
+                        </div>
+                        <div class="indicator-value">3.8%</div>
+                        <div class="indicator-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>0.2% vs trim anterior</span>
+                        </div>
+                        <a href="#" class="indicator-link">
+                            <i class="fas fa-external-link-alt"></i> Ver desagregación
+                        </a>
+                    </div>
+
+                    <!-- Indicador 3: Crecimiento PIB -->
+                    <div class="indicator-card fade-in">
+                        <div class="indicator-header">
+                            <h3><i class="fas fa-industry"></i> Crecimiento PIB</h3>
+                            <span class="update-time">III Trim 2023</span>
+                        </div>
+                        <div class="indicator-value">1.4%</div>
+                        <div class="indicator-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Crecimiento anual</span>
+                        </div>
+                        <a href="#" class="indicator-link">
+                            <i class="fas fa-external-link-alt"></i> Ver informe completo
+                        </a>
+                    </div>
+
+                    <!-- Indicador 4: Déficit Habitacional -->
+                    <div class="indicator-card fade-in">
+                        <div class="indicator-header">
+                            <h3><i class="fas fa-home"></i> Déficit Habitacional</h3>
+                            <span class="update-time">2023</span>
+                        </div>
+                        <div class="indicator-value">1.2M</div>
+                        <div class="indicator-change negative">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+5% vs 2022</span>
+                        </div>
+                        <a href="#" class="indicator-link">
+                            <i class="fas fa-external-link-alt"></i> Ver datos censales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Últimas Publicaciones -->
+        <section class="publications-section" id="publicaciones">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Últimas Publicaciones</h2>
+                    <a href="#todas" class="view-all">Ver todas →</a>
+                </div>
+                
+                <div class="publications-grid">
+                    <!-- Publicación 1 -->
+                    <article class="publication-card fade-in">
+                        <div class="pub-category censo">Censo</div>
+                        <h3 class="pub-title">Resultados Definitivos Censo 2022</h3>
+                        <p class="pub-date">
+                            <i class="far fa-calendar"></i> Publicado: 15 Dic 2023
+                        </p>
+                        <p class="pub-excerpt">
+                            Datos definitivos del VIII Censo de Población y VII de Vivienda. 
+                            Incluye análisis por provincia, cantón y parroquia.
+                        </p>
+                        <div class="pub-meta">
+                            <span class="pub-pages">
+                                <i class="far fa-file-pdf"></i> 245 páginas
+                            </span>
+                            <span class="pub-size">
+                                <i class="fas fa-download"></i> 18.4 MB
+                            </span>
+                        </div>
+                        <div class="pub-actions">
+                            <a href="#" class="btn btn-outline">
+                                <i class="fas fa-eye"></i> Visualizar
+                            </a>
+                            <a href="#" class="btn btn-primary">
+                                <i class="fas fa-download"></i> PDF
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Publicación 2 -->
+                    <article class="publication-card fade-in">
+                        <div class="pub-category encuesta">Encuesta</div>
+                        <h3 class="pub-title">ENEMDU - Diciembre 2023</h3>
+                        <p class="pub-date">
+                            <i class="far fa-calendar"></i> Publicado: 20 Ene 2024
+                        </p>
+                        <p class="pub-excerpt">
+                            Encuesta Nacional de Empleo, Desempleo y Subempleo. 
+                            Resultados trimestrales del mercado laboral ecuatoriano.
+                        </p>
+                        <div class="pub-meta">
+                            <span class="pub-pages">
+                                <i class="far fa-file-excel"></i> Datos + Informe
+                            </span>
+                            <span class="pub-size">
+                                <i class="fas fa-database"></i> Microdatos
+                            </span>
+                        </div>
+                        <div class="pub-actions">
+                            <a href="#" class="btn btn-outline">
+                                <i class="fas fa-chart-bar"></i> Tablero
+                            </a>
+                            <a href="#" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Descargar
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Publicación 3 -->
+                    <article class="publication-card fade-in">
+                        <div class="pub-category boletin">Boletín</div>
+                        <h3 class="pub-title">Coyuntura Económica - Enero 2024</h3>
+                        <p class="pub-date">
+                            <i class="far fa-calendar"></i> Publicado: 5 Feb 2024
+                        </p>
+                        <p class="pub-excerpt">
+                            Análisis mensual de los principales indicadores económicos: 
+                            inflación, comercio exterior, actividad productiva.
+                        </p>
+                        <div class="pub-meta">
+                            <span class="pub-pages">
+                                <i class="far fa-file-pdf"></i> 45 páginas
+                            </span>
+                            <span class="pub-size">
+                                <i class="fas fa-download"></i> 3.2 MB
+                            </span>
+                        </div>
+                        <div class="pub-actions">
+                            <a href="#" class="btn btn-outline">
+                                <i class="fas fa-eye"></i> Resumen
+                            </a>
+                            <a href="#" class="btn btn-primary">
+                                <i class="fas fa-download"></i> PDF
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Datos Responsive -->
+        <section class="data-section" id="datos">
+            <div class="container">
+                <h2 class="section-title">Indicadores por Provincia</h2>
+                
+                <div class="table-container">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Provincia</th>
+                                    <th scope="col">Población</th>
+                                    <th scope="col">Desempleo (%)</th>
+                                    <th scope="col">Ingreso promedio ($)</th>
+                                    <th scope="col">Pobreza (%)</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Provincia">Pichincha</td>
+                                    <td data-label="Población">3,150,000</td>
+                                    <td data-label="Desempleo">4.2%</td>
+                                    <td data-label="Ingreso">$850</td>
+                                    <td data-label="Pobreza">18.5%</td>
+                                    <td data-label="Acciones">
+                                        <button class="btn-table" aria-label="Ver gráficos">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                        <button class="btn-table" aria-label="Descargar datos">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Provincia">Guayas</td>
+                                    <td data-label="Población">4,390,000</td>
+                                    <td data-label="Desempleo">5.1%</td>
+                                    <td data-label="Ingreso">$720</td>
+                                    <td data-label="Pobreza">32.4%</td>
+                                    <td data-label="Acciones">
+                                        <button class="btn-table" aria-label="Ver gráficos">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                        <button class="btn-table" aria-label="Descargar datos">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Provincia">Azuay</td>
+                                    <td data-label="Población">880,000</td>
+                                    <td data-label="Desempleo">3.8%</td>
+                                    <td data-label="Ingreso">$680</td>
+                                    <td data-label="Pobreza">28.7%</td>
+                                    <td data-label="Acciones">
+                                        <button class="btn-table" aria-label="Ver gráficos">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                        <button class="btn-table" aria-label="Descargar datos">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Versión móvil de la tabla (se genera con JS) -->
+                    <div class="mobile-table-cards" id="mobileTableCards"></div>
+                    
+                    <div class="table-actions">
+                        <button class="btn btn-secondary" id="exportData">
+                            <i class="fas fa-file-export"></i> Exportar Datos
+                        </button>
+                        <button class="btn btn-primary" id="compareData">
+                            <i class="fas fa-plus"></i> Comparar Provincias
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-university"></i> INEC</h3>
+                    <p>Instituto Nacional de Estadística y Censos del Ecuador</p>
+                    <div class="mt-2">
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Juan Larrea N15-36, Quito</p>
+                        <p><i class="fas fa-phone"></i> (02) 394-7550</p>
+                        <p><i class="fas fa-envelope"></i> info@ecuadorencifras.gob.ec</p>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3><i class="fas fa-link"></i> Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="#estadisticas"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                        <li><a href="#datos"><i class="fas fa-chevron-right"></i> Microdatos</a></li>
+                        <li><a href="#publicaciones"><i class="fas fa-chevron-right"></i> Publicaciones</a></li>
+                        <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3><i class="fas fa-balance-scale"></i> Transparencia</h3>
+                    <ul class="footer-links">
+                        <li><a href="#planificacion"><i class="fas fa-chevron-right"></i> Planificación</a></li>
+                        <li><a href="#compras"><i class="fas fa-chevron-right"></i> Compras Públicas</a></li>
+                        <li><a href="#empleo"><i class="fas fa-chevron-right"></i> Empleo</a></li>
+                        <li><a href="#datos-abiertos"><i class="fas fa-chevron-right"></i> Datos Abiertos</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3><i class="fas fa-share-alt"></i> Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <a href="#" class="btn btn-secondary" style="background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3);">
+                            <i class="fas fa-mobile-alt"></i> App INEC
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2024</span> Instituto Nacional de Estadística y Censos - INEC.</p>
+                <p class="mt-1">
+                    <a href="#terminos">Términos de uso</a> | 
+                    <a href="#privacidad">Política de privacidad</a> | 
+                    <a href="#accesibilidad">Accesibilidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Barra inferior móvil (se genera con JS) -->
+    <div class="mobile-bottom-bar" id="mobileBottomBar"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===== VARIABLES GLOBALES =====
+            let currentFontSize = 16;
+            const html = document.documentElement;
+            
+            // ===== 1. CONTROL DEL MENÚ MÓVIL =====
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mainNav = document.getElementById('mainNav');
+            const navOverlay = document.getElementById('navOverlay');
+            
+            function toggleMobileMenu() {
+                const isActive = mainNav.classList.contains('active');
+                mainNav.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                mobileMenuToggle.classList.toggle('active');
+                document.body.style.overflow = isActive ? '' : 'hidden';
+                
+                // Actualizar ARIA
+                const expanded = !isActive;
+                mobileMenuToggle.setAttribute('aria-expanded', expanded);
+                mainNav.setAttribute('aria-hidden', !expanded);
+            }
+            
+            function closeMobileMenu() {
+                mainNav.classList.remove('active');
+                navOverlay.classList.remove('active');
+                mobileMenuToggle.classList.remove('active');
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                mainNav.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+            
+            if (mobileMenuToggle && mainNav) {
+                mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+                navOverlay.addEventListener('click', closeMobileMenu);
+                
+                // Cerrar menú al hacer clic en enlace
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', closeMobileMenu);
+                });
+                
+                // Cerrar con Escape
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                        closeMobileMenu();
+                    }
+                });
+            }
+            
+            // ===== 2. ACCESIBILIDAD - TAMAÑO DE FUENTE =====
+            const fontIncrease = document.getElementById('fontIncrease');
+            const fontDecrease = document.getElementById('fontDecrease');
+            const highContrastBtn = document.getElementById('highContrast');
+            
+            // Cargar preferencias guardadas
+            const savedFontSize = localStorage.getItem('inecFontSize');
+            const savedContrast = localStorage.getItem('inecHighContrast');
+            
+            if (savedFontSize) {
+                currentFontSize = parseInt(savedFontSize);
+                html.style.fontSize = currentFontSize + 'px';
+            }
+            
+            if (savedContrast === 'true') {
+                document.body.classList.add('high-contrast');
+                highContrastBtn.classList.add('active');
+            }
+            
+            // Control de tamaño de fuente
+            if (fontIncrease && fontDecrease) {
+                fontIncrease.addEventListener('click', function() {
+                    if (currentFontSize < 22) {
+                        currentFontSize++;
+                        updateFontSize();
+                    }
+                });
+                
+                fontDecrease.addEventListener('click', function() {
+                    if (currentFontSize > 14) {
+                        currentFontSize--;
+                        updateFontSize();
+                    }
+                });
+                
+                function updateFontSize() {
+                    html.style.fontSize = currentFontSize + 'px';
+                    localStorage.setItem('inecFontSize', currentFontSize);
+                    
+                    // Feedback visual
+                    showNotification(`Tamaño de texto: ${currentFontSize}px`);
+                }
+            }
+            
+            // ===== 3. ALTO CONTRASTE =====
+            if (highContrastBtn) {
+                highContrastBtn.addEventListener('click', function() {
+                    const isActive = document.body.classList.toggle('high-contrast');
+                    this.classList.toggle('active');
+                    localStorage.setItem('inecHighContrast', isActive);
+                    
+                    showNotification(isActive ? 'Alto contraste activado' : 'Alto contraste desactivado');
+                });
+            }
+            
+            // ===== 4. GENERAR TABLA MÓVIL =====
+            function generateMobileTable() {
+                const table = document.querySelector('.data-table');
+                const mobileContainer = document.getElementById('mobileTableCards');
+                
+                if (!table || !mobileContainer || window.innerWidth > 767) {
+                    return;
+                }
+                
+                // Limpiar contenedor
+                mobileContainer.innerHTML = '';
+                
+                // Obtener headers
+                const headers = [];
+                table.querySelectorAll('thead th').forEach(th => {
+                    if (th.textContent.trim() !== 'Acciones') {
+                        headers.push(th.textContent.trim());
+                    }
+                });
+                
+                // Crear cards por fila
+                table.querySelectorAll('tbody tr').forEach((row, rowIndex) => {
+                    const card = document.createElement('div');
+                    card.className = 'data-card';
+                    card.setAttribute('role', 'region');
+                    card.setAttribute('aria-label', `Datos de la provincia ${rowIndex + 1}`);
+                    
+                    const cells = row.querySelectorAll('td');
+                    let cellIndex = 0;
+                    
+                    cells.forEach((cell, index) => {
+                        // Saltar columna de acciones en móvil
+                        if (index === cells.length - 1) return;
+                        
+                        if (headers[cellIndex]) {
+                            const rowDiv = document.createElement('div');
+                            rowDiv.className = 'data-card-row';
+                            
+                            const label = document.createElement('span');
+                            label.className = 'data-card-label';
+                            label.textContent = headers[cellIndex] + ':';
+                            label.setAttribute('aria-label', headers[cellIndex]);
+                            
+                            const value = document.createElement('span');
+                            value.className = 'data-card-value';
+                            value.innerHTML = cell.innerHTML;
+                            value.setAttribute('aria-label', cell.textContent);
+                            
+                            rowDiv.appendChild(label);
+                            rowDiv.appendChild(value);
+                            card.appendChild(rowDiv);
+                            cellIndex++;
+                        }
+                    });
+                    
+                    mobileContainer.appendChild(card);
+                });
+            }
+            
+            // ===== 5. BARRA INFERIOR MÓVIL =====
+            function generateMobileBottomBar() {
+                if (window.innerWidth > 767) return;
+                
+                const bottomBar = document.getElementById('mobileBottomBar');
+                if (!bottomBar) return;
+                
+                bottomBar.innerHTML = `
+                    <button class="mobile-bottom-btn active" data-action="home" aria-label="Ir al inicio">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </button>
+                    <button class="mobile-bottom-btn" data-action="search" aria-label="Buscar">
+                        <i class="fas fa-search"></i>
+                        <span>Buscar</span>
+                    </button>
+                    <button class="mobile-bottom-btn" data-action="stats" aria-label="Ver estadísticas">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Datos</span>
+                    </button>
+                    <button class="mobile-bottom-btn" data-action="menu" aria-label="Abrir menú">
+                        <i class="fas fa-bars"></i>
+                        <span>Menú</span>
+                    </button>
+                `;
+                
+                // Event listeners para botones
+                bottomBar.querySelectorAll('.mobile-bottom-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const action = this.dataset.action;
+                        
+                        // Remover active de todos
+                        bottomBar.querySelectorAll('.mobile-bottom-btn').forEach(b => {
+                            b.classList.remove('active');
+                        });
+                        
+                        // Añadir active al clickeado
+                        this.classList.add('active');
+                        
+                        // Ejecutar acción
+                        switch(action) {
+                            case 'home':
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                break;
+                            case 'search':
+                                document.querySelector('.search-form input')?.focus();
+                                break;
+                            case 'stats':
+                                document.querySelector('.indicators-section')?.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                                break;
+                            case 'menu':
+                                toggleMobileMenu();
+                                break;
+                        }
+                    });
+                });
+            }
+            
+            // ===== 6. DETECCIÓN DE VIEWPORT =====
+            function checkViewport() {
+                const width = window.innerWidth;
+                
+                // Actualizar clases del body
+                document.body.classList.remove('viewport-mobile', 'viewport-tablet', 'viewport-desktop');
+                
+                if (width <= 767) {
+                    document.body.classList.add('viewport-mobile');
+                    generateMobileTable();
+                    generateMobileBottomBar();
+                } else if (width <= 1023) {
+                    document.body.classList.add('viewport-tablet');
+                    document.getElementById('mobileBottomBar')?.remove();
+                } else {
+                    document.body.classList.add('viewport-desktop');
+                    document.getElementById('mobileBottomBar')?.remove();
+                    
+                    // Asegurar que el menú esté visible en desktop
+                    if (mainNav) {
+                        mainNav.classList.remove('active');
+                        navOverlay.classList.remove('active');
+                        if (mobileMenuToggle) {
+                            mobileMenuToggle.classList.remove('active');
+                            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        }
+                        document.body.style.overflow = '';
+                    }
+                }
+            }
+            
+            // ===== 7. ANIMACIONES AL SCROLL =====
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos para animaciones
+            document.querySelectorAll('.indicator-card, .publication-card, .hero-content, .hero-visual').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // ===== 8. SMOOTH SCROLL =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href === '#!') return;
+                    
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const headerHeight = document.querySelector('.main-header').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // ===== 9. FUNCIONES DE UTILIDAD =====
+            function showNotification(message) {
+                // Remover notificación anterior si existe
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+                
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--inec-blue);
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: var(--radius-md);
+                    z-index: 9999;
+                    box-shadow: var(--shadow-lg);
+                    animation: fadeInOut 2s ease;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Estilos para la animación
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fadeInOut {
+                        0% { opacity: 0; transform: translateY(-20px); }
+                        15% { opacity: 1; transform: translateY(0); }
+                        85% { opacity: 1; transform: translateY(0); }
+                        100% { opacity: 0; transform: translateY(-20px); }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                setTimeout(() => {
+                    notification.remove();
+                    style.remove();
+                }, 2000);
+            }
+            
+            // ===== 10. BOTONES DE LA TABLA =====
+            document.getElementById('exportData')?.addEventListener('click', function() {
+                showNotification('Exportando datos...');
+            });
+            
+            document.getElementById('compareData')?.addEventListener('click', function() {
+                showNotification('Modo comparación activado');
+            });
+            
+            // ===== 11. ACTUALIZAR AÑO EN FOOTER =====
+            const currentYear = document.getElementById('currentYear');
+            if (currentYear) {
+                currentYear.textContent = new Date().getFullYear();
+            }
+            
+            // ===== 12. INICIALIZACIÓN =====
+            checkViewport();
+            window.addEventListener('resize', checkViewport);
+            window.addEventListener('orientationchange', checkViewport);
+            
+            // ===== 13. MEJORAS DE PERFORMANCE =====
+            // Lazy loading para imágenes (si las hubiera)
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset.src) {
+                                img.src = img.dataset.src;
+                                img.removeAttribute('data-src');
+                            }
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+            
+            // ===== 14. MEJORAS DE ACCESIBILIDAD =====
+            // Asegurar que todos los botones tengan texto accesible
+            document.querySelectorAll('button:not([aria-label])').forEach(button => {
+                if (!button.textContent.trim()) {
+                    const icon = button.querySelector('i');
+                    if (icon) {
+                        const iconClass = Array.from(icon.classList)
+                            .find(cls => cls.startsWith('fa-'))
+                            ?.replace('fa-', '');
+                        if (iconClass) {
+                            button.setAttribute('aria-label', iconClass);
+                        }
+                    }
+                }
+            });
+            
+            // ===== 15. MANEJO DE FORMULARIOS =====
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    if (!this.checkValidity()) {
+                        e.preventDefault();
+                        showNotification('Por favor, complete todos los campos requeridos.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
